@@ -1,4 +1,4 @@
-# Mitron Bank: New Credit Card Launch Analysis (Power BI)
+# Mitron Bank: New Credit Card Launch Analysis (Power Query, DAX, Power BI)
 
 A four-page Power BI report that studies customer demographics and spending behaviour to recommend a target segment and features for a new Mitron Bank credit card.
 
@@ -74,13 +74,25 @@ Mapped each spend category to a card benefit and a target segment.
 - "Clear all slicers" and "Back" buttons.
 - Header bar, title, logo and icons.
 
-## Key insights
+## Key Customer Segments
 
-- **Salaried IT employees** are the priority segment: 32% of customers, with the highest income utilisation (about 51%).
-- **Ages 25-45** make up about 69% of customers.
-- **Mumbai** is the strongest launch city: 27% of customers and about 51% utilisation.
-- **Bills, groceries and electronics** are the top spend categories.
-- **Credit cards** are already the largest payment channel by spend.
+Segments overlap (a customer can be both an IT professional and aged 25-34), so the shares do not add up to 100%. Income and spend figures are monthly totals for each segment.
+
+| Segment | Profile | Market example | Recommendation |
+|---|---|---|---|
+| **Salaried IT professionals** (top priority) | 1,294 customers (~32%), income ~80M, spend ~41M, utilisation ~51% | HDFC Millennia and SBI Cashback reward online spending, with caps | Online shopping and electronics cashback, with a travel reward add-on |
+| **Ages 25-34** (largest age group) | 1,498 (~37%), income ~78M, spend ~34M, utilisation ~44% | HDFC Millennia rewards Swiggy, Zomato, Flipkart and Myntra; Amazon Pay ICICI has no annual fee | Digital cashback on food delivery, shopping and entertainment |
+| **Ages 35-45** | 1,273 (~32%), highest utilisation by age (~47%) | SBI SimplySAVE rewards groceries, dining and movies; Axis ACE rewards bill payments | Everyday cashback on groceries, bills and health |
+| **Business owners** | 630 (~16%), income ~44M, utilisation only ~33% | HDFC and IDFC FIRST offer business cards | Business expense card with higher limits, EMI and yearly spend rewards |
+| **Freelancers** (risk watch) | 784 (~20%), income ~27M, utilisation ~46% | IDFC FIRST WOW is issued against a fixed deposit | Entry-level cashback card with a controlled limit |
+| **Ages 21-24** | 691 (~17%), income ~28M (lowest), utilisation ~41% | IDFC FIRST Millennia is a lifetime-free starter card | No-fee starter card with simple cashback |
+
+## Supporting Findings
+
+- **Launch city:** Mumbai has the most customers (1,078, ~27%) and the highest income, spend and utilisation (~51%). Delhi NCR follows at ~48%. Chennai is lowest (~31%).
+- **Categories:** Bills (8.46% of income), Groceries (6.96%) and Electronics (6.42%) lead, followed by Health and Travel.
+- **Underserved group:** Women are ~35% of customers, with ~40% utilisation against ~44% for men.
+- **Payments:** Credit card is the largest channel (~36M a month), ahead of UPI (~23M) and debit (~20M), so a UPI-linked RuPay card can capture more spend.
 
 ## Recommendation
 
@@ -136,6 +148,7 @@ Utilisation is average monthly spend as a share of monthly income (overall: abou
 | Apparel, Entertainment, Others | 6%, 8% and 3% of spend | Festive card offers on [Flipkart](https://cardexpress.in/articles/best-credit-cards-big-billion-days-amazon-great-indian-festival-2026) | Festival-season apparel and movie offers | Rotating monthly bonus category |
 | May to July | Monthly spend ₹68-81M vs ₹116M in September | Milestone benefits, as on [IndiGo Axis](https://www.paisabazaar.com/axis-bank/indigo-axis-bank-credit-card/) | Launch with a summer welcome offer | Quarterly spend milestone to lift slow months |
 
+The offers in the last two columns are proposals, not current bank offers, and their costs have not been modelled.
 
 
 
