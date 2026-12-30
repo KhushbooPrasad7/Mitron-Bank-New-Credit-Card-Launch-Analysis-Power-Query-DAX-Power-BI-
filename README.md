@@ -1,96 +1,145 @@
-# 🏦 Mitron Bank – Credit Card Launch Analysis 📊  
-### Power BI | Banking Domain | Data Analytics Project  
+# Mitron Bank: New Credit Card Launch Analysis (Power BI)
 
-🚀 **An end-to-end data analytics project** focused on helping *Mitron Bank* design a successful **new credit card strategy** using customer demographics and spending behavior.
+A four-page Power BI report that studies customer demographics and spending behaviour to recommend a target segment and features for a new Mitron Bank credit card.
 
----
+**Tools:** Power BI Desktop, Power Query, DAX
 
-## 📌 Project Overview  
-Mitron Bank plans to launch a new credit card and wants data-driven insights to identify **target customers**, **spending patterns**, and **income utilization trends**.  
-This Power BI dashboard provides **actionable business insights** to support strategic decision-making.
+## Dataset
 
----
+| Table | Rows | Columns |
+|---|---|---|
+| `dim_customers` | 4,000 | customer_id, age_group, city, occupation, gender, marital status, avg_income |
+| `fact_spends` | 864,000 | customer_id, month, category, payment_type, spend |
 
-## 🎯 Objectives  
-✔ Understand customer demographics  
-✔ Analyze spending behavior across categories  
-✔ Identify high-value customer segments  
-✔ Evaluate income utilization patterns  
-✔ Support credit card product & marketing strategy  
+The spend data covers six months (May to October), 5 cities, 9 spend categories and 4 payment types.
 
----
+## Steps
 
-## 📊 Dashboards Included  
+### 1. Define the problem
+Mitron Bank wants to launch a new credit card. The questions are who to target and what the card should offer.
 
-### 🔹 1. Demographic Analysis  
-- Total customers by **age group & gender**  
-- Customers by **city & occupation**  
-- Marital status distribution  
-- Gender-wise customer segmentation  
+### 2. Load the data
+Imported `dim_customers.csv` and `fact_spends.csv` using **Get Data > Text/CSV**.
 
-### 🔹 2. Spend Analysis – I  
-- Total spends by **category**  
-- Average spend by **month & gender**  
-- Total spends by **payment type**  
+### 3. Prepare the data in Power Query
+- Promoted the first row to headers.
+- Set data types: text for the descriptive columns, whole number for `avg_income` and `spend`.
 
-### 🔹 3. Spend Analysis – II  
-- Income utilization % by **age group & occupation**  
-- Spend trends by **month**  
-- Gender & marital status spend comparison  
+### 4. Build the data model
+Related `fact_spends[customer_id]` to `dim_customers[customer_id]` (many-to-one, single cross-filter direction).
 
----
+### 5. Create DAX measures
+Created a separate `Report measure` table to hold the measures.
 
-## 📈 Key Insights  
-🔹 Majority of customers belong to **25–34 & 35–45 age groups**  
-🔹 **Male customers** contribute ~67% of total spending  
-🔹 **Married customers** show higher spending behavior  
-🔹 **Bills, Groceries & Electronics** are top spending categories  
-🔹 **Business owners & salaried IT employees** have the highest income utilization  
+```dax
+Total Customers = DISTINCTCOUNT(dim_customers[customer_id])
 
----
+Male Customers =
+CALCULATE(DISTINCTCOUNT(dim_customers[customer_id]), dim_customers[gender] = "Male")
 
-## 🛠 Tools & Technologies  
-- **Power BI Desktop**  
-- **DAX**  
-- **Data Modeling**  
-- **Data Cleaning & Transformation**  
+Female Customers =
+CALCULATE(DISTINCTCOUNT(dim_customers[customer_id]), dim_customers[gender] = "Female")
 
----
+Average Spends =
+DIVIDE(SUM(fact_spends[spend]), DISTINCTCOUNT(fact_spends[month]))
 
-## 📂 Dataset Information  
-- Customer demographics  
-- Income details  
-- Monthly spend data  
-- Payment types & categories  
+Income Utilisation % =
+DIVIDE([Average Spends], SUM(dim_customers[avg_income]), 0)
+```
 
-*(Dataset provided for learning & analysis purposes)*
+`Average Spends` is the average **total** spend per month. `Income Utilisation %` is that figure as a share of total monthly income.
 
----
+### 6. Page 1: Demographic
+- KPI cards: total, male and female customers.
+- Column charts: customers by occupation and gender, and by age group and gender.
+- Bar chart: customers by city.
+- Donut chart: married vs single.
+- Pie chart: breakdown by gender.
 
-## 📌 Business Recommendations  
-✔ Target **25–45 age group** for credit card launch  
-✔ Offer **rewards on groceries, bills & electronics**  
-✔ Design premium cards for **high income utilization segments**  
-✔ Focus marketing on **metro cities**  
+### 7. Page 2: Spend Insights
+- KPI cards for spend, income and income utilisation.
+- Combo charts of income, spend and utilisation % by month, city, occupation, age group, gender, marital status and payment type.
+- Combo charts of spend and utilisation % by category.
+- Line chart: monthly income vs spend.
+- Bookmarks with a bookmark navigator to switch between two views.
 
----
+### 8. Page 3: Key Customer Segments
+Wrote up the priority segments, launch city, reward categories and underserved groups.
 
-## 📸 Dashboard Preview  
-📎 *Screenshots included in repository* 
----
+### 9. Page 4: Credit Card Feature Recommendations
+Mapped each spend category to a card benefit and a target segment.
+
+### 10. Add interactivity and design
+- Slicers for gender, age group, city, occupation and marital status, synced across pages.
+- "Clear all slicers" and "Back" buttons.
+- Header bar, title, logo and icons.
+
+## Key insights
+
+- **Salaried IT employees** are the priority segment: 32% of customers, with the highest income utilisation (about 51%).
+- **Ages 25-45** make up about 69% of customers.
+- **Mumbai** is the strongest launch city: 27% of customers and about 51% utilisation.
+- **Bills, groceries and electronics** are the top spend categories.
+- **Credit cards** are already the largest payment channel by spend.
+
+## Recommendation
+
+Build the card around everyday spends (bills, groceries, electronics, health), add travel, food and entertainment rewards, and give a simple base reward on everything else. Validate reward rates against cost and risk before launch.
+
+## Market Benchmark (checked 30 December 2026)
+
+| Card | What it offers | Lesson for Mitron |
+|---|---|---|
+| [SBI Cashback](https://www.tribemoney.ai/blog/sbi-cashback-card-devaluation/) | 5% online, 1% offline, each capped at ₹2,000 per statement cycle. ₹999 fee, [waived at ₹2 lakh spend](https://www.thefinancialeconomy.com/sbi-cashback-credit-card-review/) | Simple cashback works, but cap it |
+| [HDFC Millennia](https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf) | 5% on 10 online merchants, 1% on most other spends | Reward the brands young professionals use |
+| [Axis ACE](https://creditsmart.in/axis-bank-ace-credit-card/) | 5% on bills via Google Pay, 4% on Swiggy, Zomato and Ola (shared ₹500 cap), 1.5% elsewhere. [Reported closed to new applications](https://bankcreds.com/credit-cards/banks/axis-bank/) | Bill payments can be a headline benefit |
+| [SBI SimplySAVE](https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html) | 10 points per ₹150 (about 1.7%) on groceries, dining, movies and department stores. [₹499 fee](https://credsense.in/credit-cards/sbi-simplysave-credit-card/), waived at ₹1 lakh spend | A low-fee household card |
+| [Amazon Pay ICICI](https://creditcardhunt.in/blog/amazon-pay-icici-credit-card-review-2026-the-honest-truth-after-two-big-changes) | No annual fee. 5% on Amazon for Prime members (3% otherwise), 2% at partner merchants, 1% elsewhere | A co-brand partner can drive usage |
+| [Axis super.money RuPay](https://withupi.com/blog/best-rupay-credit-cards-for-upi-payments-in-india-2026) | 3% on UPI through the super.money app, 1% on other eligible spends, ₹500 cap, no fee | Credit on UPI is a growing feature |
+
+Terms change often. Several issuers cut rewards or tightened caps during 2025-26.
+
+## Proposed Card: Mitron Everyday (RuPay, UPI-enabled)
+
+| Category | Share of spend in data | Proposed cashback |
+|---|---|---|
+| Bills | 19.8% | 3% |
+| Groceries | 16.3% | 3% |
+| Electronics | 15.0% | 2% |
+| Health & Wellness | 12.4% | 2% |
+| Food | 8.3% | 2% |
+| Travel, Entertainment, Apparel, Others | 28.4% | 1% |
+
+- **Cap:** ₹500 cashback per month.
+- **Fee:** ₹499 a year, waived at ₹1 lakh annual spend.
+- **Exclusions:** fuel, rent, wallet loads and government payments.
+- **Launch:** Mumbai first, targeting salaried IT employees aged 25-45.
+- **Later variant:** a premium travel card with lounge access for IT professionals and business owners.
+
+**Cost check:** the average customer spends about ₹22,100 a month. If all of it went on this card, cashback would be about ₹460 a month (2.1% of spend). This is an illustration, not a profitability model. Rates need testing against interchange and interest income, credit losses and operating costs.
+
+**Compliance:** follow the [RBI card directions](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13027), including explicit customer consent, clear disclosure of charges and timely card closure.
+
+## Low Areas: Offers to Win and Retain Customers
+
+Utilisation is average monthly spend as a share of monthly income (overall: about 43%).
+
+| Low area | Data | Market example | Offer to win | Offer to retain |
+|---|---|---|---|---|
+| Chennai | 31% utilisation, lowest city | [HDFC PIXEL Play](https://www.bankbazaar.com/credit-card-offers.html) waives the joining fee on ₹20,000 spend in 90 days | ₹500 voucher on ₹10,000 spend in 60 days; local grocery and retail tie-ups | Double cashback on one chosen category each quarter |
+| Hyderabad | 593 customers (fewest), 36% utilisation | Same spend-linked welcome model | No joining fee; food delivery and electronics offers | Bonus for 3 consecutive active months |
+| Government employees | 29% utilisation, 10% of customers | [SBI Shaurya](https://easemoney.in/credit-card/sbi-shaurya-credit-card/) for defence personnel; [salary-account packages](https://upstox.com/news/personal-finance/latest-updates/new-sbi-salary-account-package-for-central-government-employees-in-2026-full-list-of-benefits/article-187931/) | Pre-approved, no-fee card for salary account holders; grocery and bill cashback | Annual fee waiver, rail travel benefits |
+| Business owners | 33% utilisation despite highest average income (about ₹70,000) | [HDFC BizPower and IDFC business cards](https://cardinsider.com/best-business-credit-cards-in-india/) | Business expense card with a higher limit | Milestone vouchers on annual spend, EMI on large purchases |
+| Age 45+ | 35% utilisation, 13% of customers | Spend-linked fee waivers | Health and pharmacy cashback | Fee waiver and priority service |
+| Age 21-24 | Lowest income (about ₹40,700) | [Lifetime-free starter cards such as IDFC FIRST Millennia](https://arthzo.com/best-lifetime-free-credit-cards-india/) | No-fee card with a low limit | Limit increases (with consent) after on-time payments |
+| Women | 35% of customers, 40% utilisation vs 44% for men | [IDFC FIRST WOW](https://www.card24.ai/blog/best-credit-cards-for-women-india), a no-joining-fee card against a fixed deposit | Grocery, health and apparel cashback | Seasonal shopping offers |
+| Apparel, Entertainment, Others | 6%, 8% and 3% of spend | Festive card offers on [Flipkart](https://cardexpress.in/articles/best-credit-cards-big-billion-days-amazon-great-indian-festival-2026) | Festival-season apparel and movie offers | Rotating monthly bonus category |
+| May to July | Monthly spend ₹68-81M vs ₹116M in September | Milestone benefits, as on [IndiGo Axis](https://www.paisabazaar.com/axis-bank/indigo-axis-bank-credit-card/) | Launch with a summer welcome offer | Quarterly spend milestone to lift slow months |
 
 
-## 🙌 Acknowledgements  
-Special thanks to **WsCube Tech** and **Ayushi Jain** for guidance and project support.
-
----
 
 
-## 📬 Connect With Me  
-👤 **Khushboo Prasad**  
-🔗 https://www.linkedin.com/feed/ 
-📧 Open to feedback & collaboration  
 
----
 
-⭐ *If you like this project, don’t forget to star the repository!* ⭐
+
+
